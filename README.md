@@ -4,6 +4,10 @@
 
 ![Actual HQ renders before and after restarting the interrupted demo](docs/handoff.gif)
 
+**Try the failure, not just the happy path:** kill the worker after its evidence is saved, restart without the source fixture, and get one verified result. Then use the same receipt format to move your own work between assistants.
+
+[See an actual OpenClaw → Codex handoff](docs/VERIFICATION.md#a-new-project-not-the-bundled-demo) · [Copy the receipt template](skills/work-receipts/references/receipt.md)
+
 ## See an interrupted job finish
 
 Requires Python 3.9+ with SQLite on macOS, Linux or WSL. No Gateway, model account, API key or network is needed for the replay.
@@ -15,7 +19,15 @@ python3 demo.py --dir "$receipts_dir"
 
 Open the printed `hq.html`. The job answers a real design question: should a single-Mac, single-worker queue switch to SQLite WAL? The first worker commits excerpts from two official sources and is then killed with SIGKILL. A fresh worker loads those excerpts, runs a two-connection SQLite experiment, and records the decision. The runner replays the same job ID and verifies there is still one completed result and the evidence is unchanged.
 
-To see the paused state before finishing, use a fresh directory and run once with `--stop-after-checkpoint`, open the printed HTML, then rerun without that flag.
+To control when the job resumes, run these commands one at a time. Open the printed HQ after each command. The second invocation uses the same folder, not a fresh one.
+
+```sh
+receipts_dir="$(mktemp -d)"
+python3 demo.py --dir "$receipts_dir" --stop-after-checkpoint
+python3 demo.py --dir "$receipts_dir"
+```
+
+The first run leaves a saved checkpoint with no decision. The second prints `PASS` only if the evidence is unchanged and replay leaves one completed result.
 
 ## Hand the same job to a fresh AI session
 
