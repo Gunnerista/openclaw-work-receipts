@@ -1,0 +1,17 @@
+[
+  {
+    "title": "SQLite — Write-Ahead Logging",
+    "url": "https://www.sqlite.org/wal.html#overview",
+    "excerpts": [
+      "WAL provides more concurrency as readers do not block writers and a writer does not block readers. Reading and writing can proceed concurrently.",
+      "All processes using a database must be on the same host computer; WAL does not work over a network filesystem."
+    ]
+  },
+  {
+    "title": "SQLite — File Locking and Concurrency",
+    "url": "https://www.sqlite.org/lockingv3.html#locking",
+    "excerpts": [
+      "An EXCLUSIVE lock is needed in order to write to the database file. Only one EXCLUSIVE lock is allowed on the file and no other locks of any kind are allowed to coexist with an EXCLUSIVE lock."
+    ]
+  }
+]
